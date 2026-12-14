@@ -1,0 +1,31 @@
+name: Test published Windows package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install test driver
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download and verify the published portable ZIP
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/IKAI1126/anime-chat-studio/releases/download/v1.0.0/Anime-Chat-Studio-v1.0.0-win-x64.zip'
+          $file = Join-Path $env:RUNNER_TEMP 'release.zip'
+          Invoke-WebRequest -Uri $url -OutFile $file
+          if ((Get-FileHash $file).Hash -ne '025a627613c5b2b020abfb0d95a2e5e684739759402e94809713d805770b43a6') {
+            throw 'Unexpected ZIP hash'
+          }
+          $dest = Join-Path $env:RUNNER_TEMP '中文 路径'
+          [System.IO.Compression.ZipFile]::ExtractToDirectory($file, $dest)
+      - name: Start Electron, import, export and reload without Node on PATH
+        shell: pwsh
+        run: node scripts/check-portable.mjs (Join-Path $env:RUNNER_TEMP '中文 路径')
