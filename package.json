@@ -1,0 +1,40 @@
+{
+  "name": "anime-chat-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "render": "tsx scripts/render.ts",
+    "preview": "remotion studio src/index.ts",
+    "test": "tsx scripts/check.ts",
+    "start": "node scripts/server.mjs",
+    "desktop": "node scripts/start.cjs",
+    "build": "node scripts/server.mjs --build",
+    "test:editor": "node scripts/editor-check.mjs",
+    "portable": "node scripts/portable.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.1",
+    "lucide-react": "0.577.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "electron": "39.8.5",
+    "playwright-core": "1.58.2"
+  },
+  "license": "MIT",
+  "description": "A local editor for animated chat videos",
+  "repository": "github:IKAI1126/anime-chat-studio"
+}

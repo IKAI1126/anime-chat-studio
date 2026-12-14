@@ -1,0 +1,14 @@
+{
+  "hero":"我",
+  "actors":{
+    "小明":{"avatar":"fox","sound":"ming.wav"},
+    "小王":{"avatar":"rabbit","sound":"wang.wav"}
+  },
+  "background":"cafe.png",
+  "pushIn":0.032,
+  "fps":30,
+  "cps":6,
+  "pause":0.14,
+  "motion":1,
+  "volume":0.58
+}
