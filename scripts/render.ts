@@ -2,6 +2,7 @@ import { bundle } from '@remotion/bundler';
 import { ensureBrowser, selectComposition, renderMedia, makeCancelSignal } from '@remotion/renderer';
 import { readFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import path from 'node:path';
+import {availableParallelism, cpus} from 'node:os';
 import { parseChat, Project } from '../src/story';
 
 async function run() {
@@ -65,7 +66,7 @@ async function run() {
       outputLocation,
       cancelSignal,
       overwrite: false,
-      concurrency: composition.width * composition.height > 3700000 ? 2 : 6,
+      concurrency: Math.max(1, Math.min(availableParallelism(), cpus().length, composition.width * composition.height > 3700000 ? 2 : 6)),
       isProduction: process.env.CHAT_TEST !== "1",
       imageFormat: 'png',
       ...(alpha
